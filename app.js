@@ -491,7 +491,7 @@ ORDER BY fulfillment_pct DESC;`,
         "Subject Bottlenecks: Data Structures & Algorithms (58.32% avg) and Operating Systems (60.20% avg) accounted for the highest failure counts.",
         "Actionable Deliverable: Generated a high-risk remedial student list (42 students) and Faculty Review Summary Report."
       ],
-      link: "projects/student-performance/index.html"
+      repo: "https://github.com/samikshavartak25/student-performance-dashboard"
     },
     ecommerce: {
       title: "E-Commerce Sales & Order-to-Delivery Analysis",
@@ -509,7 +509,7 @@ ORDER BY fulfillment_pct DESC;`,
         "Category Drivers: Home & Kitchen (38.31%) and Electronics (24.82%) generated 63.13% of net revenue.",
         "COD Risk Audit: COD orders faced a 33.18% combined failure rate (RTO + cancellations) vs 92.5%+ fulfillment on Prepaid UPI/Card orders."
       ],
-      link: "projects/ecommerce-sales/index.html"
+      repo: "https://github.com/samikshavartak25/ecommerce-sales-analysis"
     }
   };
 
@@ -533,7 +533,7 @@ ORDER BY fulfillment_pct DESC;`,
           ${p.findings.map((f) => `<li>${f}</li>`).join("")}
         </ul>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn btn-primary btn-sm" href="${p.link}" target="_blank" rel="noopener">Launch Interactive Dashboard ↗</a>
+          <a class="btn btn-primary btn-sm" href="${p.repo}" target="_blank" rel="noopener">View on GitHub ↗</a>
           <button class="btn btn-glass btn-sm" type="button" id="modal-done-btn">Close</button>
         </div>
       `;
