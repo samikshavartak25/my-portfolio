@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samiksha Prashant Vartak — CSBS &amp; Data Analytics Portfolio</title>
+  <meta name="description" content="Interactive portfolio of Samiksha Prashant Vartak — B.Tech Computer Science & Business Systems student specializing in SQL, Power BI, Python, MS Excel, and Business Analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Visual Layers -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" aria-label="Samiksha Vartak Home">
+        <span class="brand-mark">SV</span>
+        <span class="brand-text">Samiksha</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#playground">SQL Lab</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cmd-trigger" id="cmd-trigger" type="button" title="Open Command Palette (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="Samiksha_Prashant_Vartak_Resume.pdf" download="Samiksha_Prashant_Vartak_Resume.pdf" class="btn btn-sm btn-glass nav-cta" title="Download Resume PDF">Resume ↓</a>
+        <a href="#contact" class="btn btn-sm btn-primary nav-cta">Let's Connect</a>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badges">
+            <span class="status-pill">
+              <span class="pulse-dot"></span>
+              Open to Internships &amp; Data/IT Roles
+            </span>
+            <span class="lang-pill" id="greeting-pill" title="Trilingual: English, Marathi, Hindi">
+              Namaste • नमस्कार
+            </span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Samiksha Prashant Vartak</span>
+          </h1>
+
+          <div class="typewriter-row">
+            <span class="mono-prefix">&gt;_</span>
+            <span class="typewriter-text" id="typewriter-text">Computer Science &amp; Business Systems</span>
+            <span class="cursor-blink" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-subtitle">
+            Third-Year <strong>B.Tech CSBS</strong> student in Palghar, Maharashtra, transforming raw operational &amp; academic data into executive <strong>Power BI dashboards</strong>, automated <strong>Python &amp; SQL pipelines</strong>, and clear business decisions.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Case Studies</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#playground" class="btn btn-glass">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              <span>Try Live SQL Lab</span>
+            </a>
+            <button class="btn btn-outline" id="open-assistant-hero" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4Z"/></svg>
+              <span>Ask Portfolio AI</span>
+            </button>
+          </div>
+
+          <div class="hero-meta-strip">
+            <button class="copy-chip" data-copy="Vartaksamiksha376@gmail.com" type="button" title="Click to copy email">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Vartaksamiksha376@gmail.com</span>
+            </button>
+            <button class="copy-chip" data-copy="+91 7721926993" type="button" title="Click to copy phone">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>+91 7721926993</span>
+            </button>
+            <span class="meta-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Palghar, Maharashtra</span>
+            </span>
+            <a class="copy-chip github-link" href="https://github.com/samikshavartak25" target="_blank" rel="noopener" title="GitHub Profile">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>github.com/samikshavartak25 ↗</span>
+            </a>
+            <a class="copy-chip linkedin-link" href="https://www.linkedin.com/in/samiksha-vartak-121245330/" target="_blank" rel="noopener" title="LinkedIn Profile">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>LinkedIn ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Telemetry Card -->
+        <div class="hero-visual reveal" data-delay="150">
+          <div class="telemetry-card tilt-card">
+            <div class="telemetry-header">
+              <div class="window-dots">
+                <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+              </div>
+              <span class="telemetry-title">analytics_profile.json</span>
+              <span class="live-badge">LIVE TELEMETRY</span>
+            </div>
+
+            <div class="telemetry-kpis">
+              <div class="kpi-box">
+                <span class="kpi-label">B.Tech CGPA</span>
+                <span class="kpi-value" data-count="7.86" data-decimals="2">7.86</span>
+                <span class="kpi-sub">Class of 2028 • CSBS</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Records Audited</span>
+                <span class="kpi-value" data-count="1500" data-suffix="+">1,500+</span>
+                <span class="kpi-sub">SQL + Python + Excel</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Core Stack</span>
+                <span class="kpi-value">6 Tools</span>
+                <span class="kpi-sub">SQL • Power BI • Python</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Club Leadership</span>
+                <span class="kpi-value">3 Roles</span>
+                <span class="kpi-sub">Docs • Events • Discipline</span>
+              </div>
+            </div>
+
+            <div class="telemetry-chart">
+              <div class="chart-head">
+                <span>Core Analytical Strengths</span>
+                <span class="accent-mono">B.Tech CSBS</span>
+              </div>
+              <div class="mini-bars">
+                <div class="mini-bar-row">
+                  <span>Power BI &amp; SQL Audit</span>
+                  <div class="bar-track"><div class="bar-fill cyan" style="width: 92%"></div></div>
+                  <span class="bar-pct">92%</span>
+                </div>
+                <div class="mini-bar-row">
+                  <span>Python (Pandas) ETL</span>
+                  <div class="bar-track"><div class="bar-fill indigo" style="width: 86%"></div></div>
+                  <span class="bar-pct">86%</span>
+                </div>
+                <div class="mini-bar-row">
+                  <span>Excel Pivot &amp; Dashboards</span>
+                  <div class="bar-track"><div class="bar-fill emerald" style="width: 94%"></div></div>
+                  <span class="bar-pct">94%</span>
+                </div>
+                <div class="mini-bar-row">
+                  <span>Process &amp; Documentation</span>
+                  <div class="bar-track"><div class="bar-fill amber" style="width: 90%"></div></div>
+                  <span class="bar-pct">90%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="telemetry-footer">
+              <span class="mono-tag">English • Hindi • Marathi</span>
+              <a class="text-link" href="Samiksha_Prashant_Vartak_Resume.pdf" download="Samiksha_Prashant_Vartak_Resume.pdf">Download Resume ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Education Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">01 // PROFILE &amp; EDUCATION</span>
+          <h2 class="section-title">Bridging <span class="gradient-text">Computer Science</span> with Business Strategy</h2>
+          <p class="section-desc">
+            Combining technical execution in SQL, Python, and Power BI with structured business systems thinking, clear documentation, and campus leadership.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Career Objective & Persona -->
+          <div class="glass-card objective-card reveal">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <h3>Career Objective</h3>
+            <p class="objective-text">
+              Motivated and enthusiastic <strong>Computer Science and Business Systems</strong> student seeking an opportunity to apply technical, analytical, and problem-solving skills in a growth-oriented organization. Eager to learn new technologies, contribute to real-world projects, and build a successful career in the IT and business technology domain.
+            </p>
+
+            <div class="highlights-list">
+              <div class="highlight-item">
+                <span class="hl-badge">Data-First</span>
+                <span>Cleaned &amp; analyzed 250+ student records &amp; 1,250 e-commerce orders</span>
+              </div>
+              <div class="highlight-item">
+                <span class="hl-badge">Business-Aware</span>
+                <span>CSBS curriculum blending software engineering with enterprise workflows</span>
+              </div>
+              <div class="highlight-item">
+                <span class="hl-badge">Trilingual</span>
+                <span>Fluent communication in English, Hindi, and Marathi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education Timeline -->
+          <div class="glass-card edu-card reveal" data-delay="120">
+            <div class="card-icon indigo">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h3>Academic Journey</h3>
+
+            <div class="timeline">
+              <div class="timeline-item active">
+                <div class="tl-dot"></div>
+                <div class="tl-content">
+                  <div class="tl-top">
+                    <span class="tl-year">Expected 2028 • Third Year</span>
+                    <span class="tl-score">CGPA: 7.86</span>
+                  </div>
+                  <h4>B.Tech in Computer Science and Business Systems</h4>
+                  <p>Tatyasaheb Kore Institute of Engineering and Technology (TKIET), Warananagar — specializing in database systems, business analytics, process modeling, Python, and web technologies.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="tl-dot"></div>
+                <div class="tl-content">
+                  <div class="tl-top">
+                    <span class="tl-year">12th Grade</span>
+                    <span class="tl-score">60%</span>
+                  </div>
+                  <h4>Higher Secondary Education (HSC)</h4>
+                  <p>Built foundational analytical and quantitative problem-solving skills.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="tl-dot"></div>
+                <div class="tl-content">
+                  <div class="tl-top">
+                    <span class="tl-year">10th Grade</span>
+                    <span class="tl-score">80%</span>
+                  </div>
+                  <h4>Secondary School Education (SSC)</h4>
+                  <p>Strong academic foundation with distinction performance.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Matrix -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">02 // CAPABILITIES</span>
+          <h2 class="section-title">Technical &amp; Analytical <span class="gradient-text">Toolkit</span></h2>
+          <p class="section-desc">Filter across technical engineering, analytical frameworks, and leadership competencies.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Skill Categories">
+          <button class="filter-btn active" data-filter="all" type="button">All Capabilities</button>
+          <button class="filter-btn" data-filter="technical" type="button">Technical Stack</button>
+          <button class="filter-btn" data-filter="analytical" type="button">Analytical</button>
+          <button class="filter-btn" data-filter="professional" type="button">Professional</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <article class="skill-card reveal" data-category="technical">
+            <div class="skill-top">
+              <span class="skill-cat">Technical</span>
+              <span class="skill-tag">Core Query</span>
+            </div>
+            <h3>SQL</h3>
+            <p>Relational schemas, data cleaning pipelines, joins, aggregations, window functions (`LAG`), and KPI views.</p>
+            <div class="skill-meter"><span style="width: 90%"></span></div>
+          </article>
+
+          <article class="skill-card reveal" data-category="technical">
+            <div class="skill-top">
+              <span class="skill-cat">Technical</span>
+              <span class="skill-tag">BI &amp; Viz</span>
+            </div>
+            <h3>Power BI</h3>
+            <p>Interactive executive dashboards, DAX measures, slicers, trend tracking, and risk-flag reporting.</p>
+            <div class="skill-meter"><span style="width: 88%"></span></div>
+          </article>
+
+          <article class="skill-card reveal" data-category="technical">
+            <div class="skill-top">
+              <span class="skill-cat">Technical</span>
+              <span class="skill-tag">Spreadsheets</span>
+            </div>
+            <h3>MS Excel</h3>
+            <p>VLOOKUP, Pivot Tables, multi-sheet workbooks, conditional formatting, and business summary dashboards.</p>
+            <div class="skill-meter"><span style="width: 92%"></span></div>
+          </article>
+
+          <article class="skill-card reveal" data-category="technical">
+            <div class="skill-top">
+              <span class="skill-cat">Technical</span>
+              <span class="skill-tag">Scripting &amp; ETL</span>
+            </div>
+            <h3>Python (Pandas)</h3>
+            <p>Dataframe transformation, anomaly cleaning, revenue &amp; cohort analysis, and automated workbook generation.</p>
+            <div class="skill-meter"><span style="width: 84%"></span></div>
+          </article>
+
+          <article class="skill-card reveal" data-category="technical">
+            <div class="skill-top">
+              <span class="skill-cat">Technical</span>
+              <span class="skill-tag">Frontend</span>
+            </div>
+            <h3>HTML &amp; CSS</h3>
+            <p>Responsive web dashboards, accessible semantic markup, modern layouts, and interactive UI presentation.</p>
+            <div class="skill-meter"><span style="width: 85%"></span></div>
+          </article>
+
+          <article class="skill-card reveal" data-category="analytical">
+            <div class="skill-top">
+              <span class="skill-cat emerald">Analytical</span>
+              <span class="skill-tag">Insights</span>
+            </div>
+            <h3>Data &amp; Process Analysis</h3>
+            <p>Root-cause bottleneck discovery across academic risk factors and order-to-delivery fulfillment cycles.</p>
+            <div class="skill-meter emerald"><span style="width: 90%"></span></div>
+          </article>
+
+          <article class="skill-card reveal" data-category="analytical">
+            <div class="skill-top">
+              <span class="skill-cat emerald">Analytical</span>
+              <span class="skill-tag">Clarity</span>
+            </div>
+            <h3>Technical Documentation</h3>
+            <p>Executive faculty reports, club SOPs, architecture READMEs, and structured stakeholder summaries.</p>
+            <div class="skill-meter emerald"><span style="width: 93%"></span></div>
+          </article>
+
+          <article class="skill-card reveal" data-category="professional">
+            <div class="skill-top">
+              <span class="skill-cat indigo">Professional</span>
+              <span class="skill-tag">People</span>
+            </div>
+            <h3>Leadership &amp; Collaboration</h3>
+            <p>Leading documentation, coordinating technical workshops, and managing large college events smoothly.</p>
+            <div class="skill-meter indigo"><span style="width: 91%"></span></div>
+          </article>
+
+          <article class="skill-card reveal" data-category="professional">
+            <div class="skill-top">
+              <span class="skill-cat indigo">Professional</span>
+              <span class="skill-tag">Communication</span>
+            </div>
+            <h3>Presentation Skills</h3>
+            <p>Translating statistical findings and complex datasets into compelling, stakeholder-ready narratives.</p>
+            <div class="skill-meter indigo"><span style="width: 89%"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive SQL & Analytics Playground -->
+    <section id="playground" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">03 // NEW TECH INTERACTIVE LAB</span>
+          <h2 class="section-title">Live <span class="gradient-text">SQL &amp; Insights</span> Playground</h2>
+          <p class="section-desc">
+            Select a real analytical query from Samiksha's datasets and run it live in your browser to inspect the output table and instant visual chart.
+          </p>
+        </div>
+
+        <div class="playground-shell glass-card reveal">
+          <div class="playground-sidebar">
+            <span class="sidebar-label">Saved Project Queries</span>
+            <button class="query-tab active" data-query="attendance" type="button">
+              <span class="qt-title">01. Attendance vs Fail Rate</span>
+              <span class="qt-sub">Student Performance DB (250 rows)</span>
+            </button>
+            <button class="query-tab" data-query="subjects" type="button">
+              <span class="qt-title">02. Subject Bottleneck Ranking</span>
+              <span class="qt-sub">DSA &amp; OS Risk Audit</span>
+            </button>
+            <button class="query-tab" data-query="categories" type="button">
+              <span class="qt-title">03. Revenue by Category</span>
+              <span class="qt-sub">E-Commerce FY24 (1,250 orders)</span>
+            </button>
+            <button class="query-tab" data-query="payment" type="button">
+              <span class="qt-title">04. COD vs Prepaid SLA Risk</span>
+              <span class="qt-sub">Order-to-Delivery Audit</span>
+            </button>
+          </div>
+
+          <div class="playground-main">
+            <div class="code-header">
+              <span class="mono-filename" id="sql-filename">04_faculty_reports.sql</span>
+              <button class="btn btn-sm btn-primary" id="run-sql-btn" type="button">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span>Run Query</span>
+              </button>
+            </div>
+
+            <pre class="sql-editor"><code id="sql-code"></code></pre>
+
+            <div class="sql-output-grid">
+              <div class="sql-table-wrap">
+                <div class="output-label">
+                  <span>Query Result</span>
+                  <span class="exec-time" id="sql-exec-time">Executed in 4.2 ms</span>
+                </div>
+                <div class="table-scroll" id="sql-result-table"></div>
+              </div>
+
+              <div class="sql-viz-wrap">
+                <div class="output-label">
+                  <span>Instant Visual Insight</span>
+                  <span class="viz-badge" id="sql-viz-badge">Chart</span>
+                </div>
+                <div class="viz-canvas" id="sql-viz-chart"></div>
+                <p class="viz-takeaway" id="sql-takeaway"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">04 // FEATURED WORK</span>
+          <h2 class="section-title">End-to-End <span class="gradient-text">Analytics Projects</span></h2>
+          <p class="section-desc">Real-world data cleaning, SQL querying, Python automation, and executive visualization projects.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card tilt-card reveal">
+            <div class="project-banner cyan-banner">
+              <div class="project-badges">
+                <span>SQL</span><span>Power BI</span><span>MS Excel</span><span>Python</span>
+              </div>
+              <div class="banner-stat">
+                <strong>250+</strong>
+                <span>Students Audited</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <h3>Student Performance Analysis Dashboard</h3>
+              <p>
+                Built an end-to-end academic audit system ingesting 250+ student records, cleaning anomalies via SQL &amp; Excel, and surfacing attendance-driven failure risks in Power BI for faculty intervention.
+              </p>
+
+              <ul class="project-bullets">
+                <li>Discovered the <strong>75% Attendance Cliff</strong>: defaulters (&lt;75%) showed an <strong>85.71%</strong> failure rate vs 11.94% for regular attendees.</li>
+                <li>Pinpointed low-scoring bottlenecks in <strong>DSA (58.32%)</strong> and <strong>OS (60.20%)</strong> for remedial action.</li>
+                <li>Delivered a formal Faculty Review Summary Report alongside interactive KPI slicers.</li>
+              </ul>
+
+              <div class="project-metrics-strip">
+                <div><strong>63.68%</strong><span>Avg Score</span></div>
+                <div><strong>81.87%</strong><span>Attendance</span></div>
+                <div><strong>73.6%</strong><span>Pass Rate</span></div>
+              </div>
+
+              <div class="project-actions">
+                <button class="btn btn-primary btn-sm open-case-study" data-project="student" type="button">
+                  View Case Study &amp; Charts
+                </button>
+                <a class="btn btn-glass btn-sm" href="projects/student-performance/index.html" target="_blank" rel="noopener">
+                  Open Live Dashboard ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card tilt-card reveal" data-delay="120">
+            <div class="project-banner indigo-banner">
+              <div class="project-badges">
+                <span>Python (Pandas)</span><span>SQL</span><span>MS Excel</span><span>Analytics</span>
+              </div>
+              <div class="banner-stat">
+                <strong>1,250</strong>
+                <span>Orders Analyzed</span>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <h3>E-Commerce Sales &amp; Order-to-Delivery Analysis</h3>
+              <p>
+                Analyzed 1,250 order-level marketplace transactions using Python (Pandas) and SQL window functions to evaluate monthly revenue trajectory, category concentration, and courier delivery bottlenecks.
+              </p>
+
+              <ul class="project-bullets">
+                <li>Tracked <strong>₹30.16 Lakh</strong> net delivered revenue with an October festive surge of <strong>+173.59% MoM</strong>.</li>
+                <li>Identified <strong>COD operational risk</strong>: 33.18% failure rate (RTO + cancels) vs 92.5%+ Prepaid fulfillment.</li>
+                <li>Benchmarked 4.36-day delivery SLA and its direct impact on customer CSAT ratings.</li>
+              </ul>
+
+              <div class="project-metrics-strip">
+                <div><strong>₹30.16L</strong><span>Net Revenue</span></div>
+                <div><strong>₹2,782</strong><span>Avg Order</span></div>
+                <div><strong>4.36d</strong><span>Avg Delivery</span></div>
+              </div>
+
+              <div class="project-actions">
+                <button class="btn btn-primary btn-sm open-case-study" data-project="ecommerce" type="button">
+                  View Case Study &amp; Charts
+                </button>
+                <a class="btn btn-glass btn-sm" href="projects/ecommerce-sales/index.html" target="_blank" rel="noopener">
+                  Open Live Dashboard ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements & Certifications -->
+    <section id="achievements" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">05 // ACHIEVEMENTS &amp; CERTIFICATIONS</span>
+          <h2 class="section-title">Awards, Competitions &amp; <span class="gradient-text">Certifications</span></h2>
+          <p class="section-desc">Highlights of competition wins, national-level project showcases, and continuous technical upskilling.</p>
+        </div>
+
+        <div class="achievements-grid">
+          <article class="glass-card lead-card reveal">
+            <div class="lead-badge amber">🏆 PBL Competition Winner</div>
+            <h3>ANNA SETU — Surplus Food Distribution</h3>
+            <p class="lead-org">Project-Based Learning (CSBS Team)</p>
+            <p class="lead-desc">
+              Won the PBL Competition by building a social-impact platform connecting surplus food with people in need to reduce food wastage.
+            </p>
+          </article>
+
+          <article class="glass-card lead-card reveal" data-delay="80">
+            <div class="lead-badge cyan">🎯 National Level Exhibition</div>
+            <h3>Python Voice Assistant Project</h3>
+            <p class="lead-org">National Level Project Exhibition</p>
+            <p class="lead-desc">
+              Developed and presented a Python-based voice-controlled assistant designed to execute practical tasks through voice commands.
+            </p>
+          </article>
+
+          <article class="glass-card lead-card reveal" data-delay="160">
+            <div class="lead-badge emerald">📊 Certification</div>
+            <h3>Power BI Micro Course</h3>
+            <p class="lead-org">Data Analysis &amp; Visualization</p>
+            <p class="lead-desc">
+              Completed hands-on training in Microsoft Power BI covering data transformation, interactive dashboards, and visual storytelling.
+            </p>
+          </article>
+
+          <article class="glass-card lead-card reveal">
+            <div class="lead-badge indigo">🛡️ Certification</div>
+            <h3>Digital Safety and Security</h3>
+            <p class="lead-org">atingi Online Course</p>
+            <p class="lead-desc">
+              Completed certification covering digital safety, online privacy protection, and secure computing fundamentals.
+            </p>
+          </article>
+
+          <article class="glass-card lead-card reveal" data-delay="80">
+            <div class="lead-badge cyan">💻 Coding Competition</div>
+            <h3>Hunting Code — TECHNOPARV-2K25</h3>
+            <p class="lead-org">Organized by SACA</p>
+            <p class="lead-desc">
+              Participated in the Hunting Code technical competition, sharpening algorithmic thinking and collaborative problem-solving.
+            </p>
+          </article>
+
+          <article class="glass-card lead-card reveal" data-delay="160">
+            <div class="lead-badge indigo">💡 Aptitude Challenge</div>
+            <h3>APTIGENIUS Participant</h3>
+            <p class="lead-org">TKIET, Warananagar</p>
+            <p class="lead-desc">
+              Participated in APTIGENIUS aptitude competition organized by the Dept. of Chemical Engineering at TKIET.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Extracurriculars -->
+    <section id="leadership" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">06 // LEADERSHIP &amp; COMMUNITY</span>
+          <h2 class="section-title">Campus <span class="gradient-text">Leadership</span> &amp; Execution</h2>
+          <p class="section-desc">Taking ownership across technical documentation, workshop operations, and student governance.</p>
+        </div>
+
+        <div class="bento-leadership">
+          <article class="glass-card lead-card reveal">
+            <div class="lead-badge cyan">Documentation Lead</div>
+            <h3>Head of Documentation</h3>
+            <p class="lead-org">CodByte Coding Club</p>
+            <p class="lead-desc">
+              Maintained structured technical documentation, project guidelines, and official event records for all coding club activities and initiatives.
+            </p>
+          </article>
+
+          <article class="glass-card lead-card reveal" data-delay="100">
+            <div class="lead-badge indigo">Operations &amp; Events</div>
+            <h3>Event Management Member</h3>
+            <p class="lead-org">LogiCode Club</p>
+            <p class="lead-desc">
+              Coordinated logistics, scheduling, and cross-team execution for technical events, coding competitions, and hands-on student workshops.
+            </p>
+          </article>
+
+          <article class="glass-card lead-card reveal" data-delay="200">
+            <div class="lead-badge emerald">Campus Governance</div>
+            <h3>Discipline Head</h3>
+            <p class="lead-org">Student Association Club</p>
+            <p class="lead-desc">
+              Ensured smooth conduct, crowd coordination, and disciplined execution across major college cultural and technical gatherings.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-wrapper glass-card reveal">
+          <div class="contact-info">
+            <span class="section-tag">07 // LET'S CONNECT</span>
+            <h2>Ready to Contribute to Your <span class="gradient-text">Data &amp; IT Team</span></h2>
+            <p>
+              Looking for internships or entry-level opportunities in Data Analytics, Business Systems, SQL/Power BI Development, or IT Operations. Let's talk!
+            </p>
+
+            <div class="contact-cards">
+              <button class="contact-item copy-chip" data-copy="Vartaksamiksha376@gmail.com" type="button">
+                <span class="ci-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <div>
+                  <span class="ci-label">Email (Click to copy)</span>
+                  <strong class="ci-val">Vartaksamiksha376@gmail.com</strong>
+                </div>
+              </button>
+
+              <button class="contact-item copy-chip" data-copy="+91 7721926993" type="button">
+                <span class="ci-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <div>
+                  <span class="ci-label">Phone (Click to copy)</span>
+                  <strong class="ci-val">+91 7721926993</strong>
+                </div>
+              </button>
+
+              <div class="contact-item">
+                <span class="ci-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <div>
+                  <span class="ci-label">Location</span>
+                  <strong class="ci-val">Palghar, Maharashtra, India</strong>
+                </div>
+              </div>
+
+              <a class="contact-item linkedin-link" href="https://www.linkedin.com/in/samiksha-vartak-121245330/" target="_blank" rel="noopener">
+                <span class="ci-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                </span>
+                <div>
+                  <span class="ci-label">LinkedIn</span>
+                  <strong class="ci-val">samiksha-vartak ↗</strong>
+                </div>
+              </a>
+
+              <a class="contact-item github-link" href="https://github.com/samikshavartak25" target="_blank" rel="noopener">
+                <span class="ci-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                </span>
+                <div>
+                  <span class="ci-label">GitHub</span>
+                  <strong class="ci-val">samikshavartak25 ↗</strong>
+                </div>
+              </a>
+
+              <a class="contact-item" href="Samiksha_Prashant_Vartak_Resume.pdf" download="Samiksha_Prashant_Vartak_Resume.pdf">
+                <span class="ci-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                </span>
+                <div>
+                  <span class="ci-label">Resume (PDF)</span>
+                  <strong class="ci-val">Download Resume ↓</strong>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <h3>Send a Quick Message</h3>
+            <div class="form-group">
+              <label for="sender-name">Your Name</label>
+              <input id="sender-name" type="text" placeholder="e.g., Hiring Manager / Tech Lead" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-email">Your Email</label>
+              <input id="sender-email" type="email" placeholder="you@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" rows="4" placeholder="Hi Samiksha, we'd love to discuss an internship / analytics opportunity..." required></textarea>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">
+              Compose Email to Samiksha ↗
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Designed &amp; Engineered for <strong>Samiksha Prashant Vartak</strong> • B.Tech CSBS (2028)</p>
+      <div class="footer-links">
+        <a href="#hero">Top ↑</a>
+        <a href="#playground">SQL Lab</a>
+        <a class="github-link" href="https://github.com/samikshavartak25" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="linkedin-link" href="https://www.linkedin.com/in/samiksha-vartak-121245330/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="Samiksha_Prashant_Vartak_Resume.pdf" download="Samiksha_Prashant_Vartak_Resume.pdf">Resume PDF ↓</a>
+        <button type="button" class="text-link" id="open-cmd-footer">Shortcuts (Ctrl+K)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Portfolio AI Assistant -->
+  <button class="assistant-fab" id="assistant-fab" type="button" aria-label="Open Portfolio Assistant">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Ask AI</span>
+  </button>
+
+  <aside class="assistant-drawer" id="assistant-drawer" aria-hidden="true">
+    <div class="assistant-head">
+      <div>
+        <strong>Samiksha's Portfolio Assistant</strong>
+        <span>Instant resume &amp; project Q&amp;A</span>
+      </div>
+      <button class="icon-btn" id="close-assistant" type="button" aria-label="Close Assistant">✕</button>
+    </div>
+
+    <div class="assistant-messages" id="assistant-messages">
+      <div class="msg bot">
+        Hi! I'm Samiksha's interactive portfolio assistant. Ask me anything about her <strong>SQL &amp; Power BI projects</strong>, <strong>B.Tech CSBS education</strong>, <strong>skills</strong>, or <strong>leadership roles</strong>!
+      </div>
+    </div>
+
+    <div class="assistant-prompts">
+      <button type="button" class="quick-q" data-q="What are her achievements and certifications?">Achievements?</button>
+      <button type="button" class="quick-q" data-q="What are her top projects?">Top Projects?</button>
+      <button type="button" class="quick-q" data-q="What technical skills does she have?">Tech Stack?</button>
+      <button type="button" class="quick-q" data-q="Tell me about her education and CGPA">Education?</button>
+      <button type="button" class="quick-q" data-q="What is her leadership experience?">Leadership?</button>
+    </div>
+
+    <form class="assistant-input-row" id="assistant-form">
+      <input type="text" id="assistant-input" placeholder="Ask about SQL, Power BI, CGPA..." autocomplete="off" />
+      <button type="submit" class="btn btn-sm btn-primary">Send</button>
+    </form>
+  </aside>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="case-modal" aria-hidden="true">
+    <div class="modal-dialog glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="close-modal" type="button" aria-label="Close Modal">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl + K) -->
+  <div class="modal-backdrop" id="cmd-modal" aria-hidden="true">
+    <div class="cmd-dialog glass-card" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmd-search-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmd-input" placeholder="Type a command or jump to section..." autocomplete="off" />
+        <button class="cmd-close" id="close-cmd" type="button" aria-label="Close Search" title="Close">✕</button>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

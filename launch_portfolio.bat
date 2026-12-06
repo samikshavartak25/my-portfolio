@@ -1,0 +1,3 @@
+@echo off
+echo Launching Samiksha Prashant Vartak's Portfolio...
+start "" "%~dp0index.html"
