@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -410,7 +410,7 @@
           <span class="section-tag">03 // NEW TECH INTERACTIVE LAB</span>
           <h2 class="section-title">Live <span class="gradient-text">SQL &amp; Insights</span> Playground</h2>
           <p class="section-desc">
-            Select a real analytical query from Samiksha's datasets and run it live in your browser to inspect the output table and instant visual chart.
+            Select a real analytical query from Samiksha's datasets and run it live in your browser to inspect the output table, chart, and export CSV.
           </p>
         </div>
 
@@ -450,7 +450,10 @@
               <div class="sql-table-wrap">
                 <div class="output-label">
                   <span>Query Result</span>
-                  <span class="exec-time" id="sql-exec-time">Executed in 4.2 ms</span>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="exec-time" id="sql-exec-time">Executed in 4.2 ms</span>
+                    <button type="button" class="csv-export-btn" id="export-sql-csv" title="Download query result as CSV">Export CSV ↓</button>
+                  </div>
                 </div>
                 <div class="table-scroll" id="sql-result-table"></div>
               </div>

@@ -14,13 +14,13 @@
      ------------------------------------------------------------------------ */
   const htmlEl = document.documentElement;
   const themeBtn = $("#theme-toggle");
-  const savedTheme = localStorage.getItem("samiksha-theme-v2") || "dark";
+  const savedTheme = localStorage.getItem("samiksha-theme-v3") || "light";
   htmlEl.setAttribute("data-theme", savedTheme);
 
   function toggleTheme() {
     const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
     htmlEl.setAttribute("data-theme", next);
-    localStorage.setItem("samiksha-theme-v2", next);
+    localStorage.setItem("samiksha-theme-v3", next);
     showToast(`Switched to ${next === "dark" ? "Dark" : "Light"} theme`);
   }
 
@@ -168,8 +168,8 @@
     function drawMesh() {
       ctx.clearRect(0, 0, width, height);
       const styles = getComputedStyle(htmlEl);
-      const rgb1 = (styles.getPropertyValue("--accent-rgb") || "251, 113, 133").trim();
-      const rgb2 = (styles.getPropertyValue("--accent2-rgb") || "167, 139, 250").trim();
+      const rgb1 = (styles.getPropertyValue("--accent-rgb") || "2, 132, 199").trim();
+      const rgb2 = (styles.getPropertyValue("--accent2-rgb") || "79, 70, 229").trim();
       const dotColor = `rgba(${rgb1}, 0.36)`;
       const lineBase = rgb2;
 
@@ -257,9 +257,56 @@
     greetingPill.textContent = greetings[gIdx];
   }, 3200);
 
+  // Smooth Telemetry KPI Count-Up
+  if (!prefersReducedMotion) {
+    $$(".kpi-value[data-count]").forEach((el) => {
+      const target = parseFloat(el.getAttribute("data-count") || "0");
+      const decimals = Number(el.getAttribute("data-decimals") || 0);
+      const suffix = el.getAttribute("data-suffix") || "";
+      const duration = 1100;
+      const start = performance.now();
+
+      function tick(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = target * eased;
+        el.textContent =
+          decimals > 0
+            ? val.toFixed(decimals)
+            : Math.round(val).toLocaleString("en-IN") + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
   /* ------------------------------------------------------------------------
-     7. Skills Filter
+     7. Skills Filter & Scroll Meter Animation
      ------------------------------------------------------------------------ */
+  if (!prefersReducedMotion) {
+    const meters = $$(".bar-fill, .skill-meter span");
+    meters.forEach((m) => {
+      const targetW = m.style.width;
+      if (!targetW) return;
+      m.setAttribute("data-target-width", targetW);
+      m.style.width = "0%";
+    });
+
+    const meterObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const targetW = entry.target.getAttribute("data-target-width");
+            if (targetW) entry.target.style.width = targetW;
+            meterObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    meters.forEach((m) => meterObserver.observe(m));
+  }
+
   const filterBtns = $$(".filter-btn");
   const skillCards = $$(".skill-card");
 
@@ -464,6 +511,22 @@ ORDER BY fulfillment_pct DESC;`,
   $("#run-sql-btn")?.addEventListener("click", () => {
     renderQuery(activeQueryKey, true);
     showToast("Query executed against local dataset");
+  });
+
+  $("#export-sql-csv")?.addEventListener("click", () => {
+    const q = sqlDatasets[activeQueryKey];
+    if (!q) return;
+    const csvLines = [q.columns, ...q.rows]
+      .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+    const blob = new Blob([csvLines], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${activeQueryKey}_query_result.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Exported ${activeQueryKey}_query_result.csv`);
   });
 
   renderQuery("attendance", false);

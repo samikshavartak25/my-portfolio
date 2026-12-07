@@ -1799,142 +1799,56 @@ a.contact-item:hover {
   }
 }
 
-/* Palette Studio Dropdown, Gauge Ring & Tech Marquee */
-.palette-wrap {
+/* Subtle Card Micro-Craft, Animated Meters & CSV Export */
+.glass-card,
+.skill-card,
+.project-card {
   position: relative;
 }
 
-.palette-menu {
+.glass-card::before,
+.skill-card::before,
+.project-card::before {
+  content: "";
   position: absolute;
-  right: 0;
-  top: 48px;
-  width: 196px;
-  padding: 10px;
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  z-index: 1000;
-  background: var(--surface-solid);
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
 }
 
-.palette-menu.open {
-  display: flex;
+.glass-card:hover::before,
+.skill-card:hover::before,
+.project-card:hover::before {
+  opacity: 0.85;
 }
 
-.palette-menu-title {
+.bar-fill,
+.skill-meter span {
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.csv-export-btn {
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-dim);
-  padding: 4px 8px;
-}
-
-.palette-opt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--text);
-  font-size: 0.83rem;
-  font-weight: 500;
-  cursor: pointer;
-  text-align: left;
-}
-
-.palette-opt:hover,
-.palette-opt.active {
-  background: rgba(var(--accent-rgb), 0.12);
-  border-color: var(--border-strong);
-}
-
-.swatch-pair {
-  display: inline-flex;
-  align-items: center;
-}
-
-.swatch-pair i {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  display: inline-block;
-  border: 1.5px solid var(--surface-solid);
-}
-
-.swatch-pair i + i {
-  margin-left: -4px;
-}
-
-.kpi-gauge-box {
-  flex-direction: row !important;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.radial-ring {
-  width: 46px;
-  height: 46px;
-  transform: rotate(-90deg);
-  flex-shrink: 0;
-}
-
-.radial-ring circle {
-  fill: none;
-  stroke-width: 4;
-}
-
-.radial-ring .ring-bg {
-  stroke: rgba(148, 163, 184, 0.2);
-}
-
-.radial-ring .ring-fg {
-  stroke: var(--cyan);
-  stroke-linecap: round;
-}
-
-.marquee-strip {
-  width: 100%;
-  overflow: hidden;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: rgba(var(--accent2-rgb), 0.04);
-  padding: 13px 0;
-}
-
-.marquee-track {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  width: max-content;
-  animation: marqueeScroll 32s linear infinite;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.marquee-strip:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-.marquee-track i {
-  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(34, 211, 238, 0.1);
   color: var(--cyan);
-  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-@keyframes marqueeScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .aurora-orb, .marquee-track {
-    animation: none;
-  }
+.csv-export-btn:hover {
+  border-color: var(--cyan);
+  background: rgba(34, 211, 238, 0.2);
 }
 
 /* Print / Resume PDF Mode */
